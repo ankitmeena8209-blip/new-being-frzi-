@@ -2,14 +2,7 @@
 
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 
-const ROWS = [
-  "BEING FRZI",
-  "BEING FRZI",
-  "BEING FRZI",
-  "BEING FRZI",
-  "BEING FRZI",
-  "BEING FRZI",
-];
+const ROWS = ["BEING FRZI", "BEING FRZI"];
 
 function GhostRow({ index }: { index: number }) {
   const { scrollY } = useScroll();
@@ -21,9 +14,9 @@ function GhostRow({ index }: { index: number }) {
     <motion.span
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, delay: index * 0.07, ease: [0.16, 1, 0.3, 1] }}
-      style={{ x, opacity: 0.92 - index * 0.09, willChange: "transform" }}
-      className="text-outline block w-full whitespace-nowrap text-center font-display text-[12.4vw] leading-[0.92] tracking-tight min-[480px]:text-[12vw] sm:text-[10.5vw] lg:text-[8.2vw]"
+      transition={{ duration: 0.8, delay: index * 0.12, ease: [0.16, 1, 0.3, 1] }}
+      style={{ x, opacity: index === 0 ? 0.92 : 0.68, willChange: "transform" }}
+      className="text-outline block w-full whitespace-nowrap text-center font-display text-[13vw] leading-[0.92] tracking-tight min-[480px]:text-[12.4vw] sm:text-[11vw] lg:text-[9vw]"
     >
       BEING FRZI
     </motion.span>
@@ -34,7 +27,7 @@ export default function GhostMarquee() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 flex select-none flex-col items-center justify-between overflow-hidden px-1 py-16 sm:py-20"
+      className="pointer-events-none absolute inset-0 z-0 flex select-none flex-col items-center justify-center gap-1 overflow-hidden px-1"
     >
       {ROWS.map((row, i) => (
         <GhostRow key={`${row}-${i}`} index={i} />

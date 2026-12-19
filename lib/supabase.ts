@@ -1,7 +1,10 @@
 import { createClient } from "@supabase/supabase-js";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://iuixzmcowiepnalmjxlr.supabase.co";
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
+// Placeholder keeps module load and builds working when env vars are absent.
+// Public pages do not use Supabase. Admin API calls simply fail gracefully then.
+const supabaseAnonKey =
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "anon-key-not-configured";
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 

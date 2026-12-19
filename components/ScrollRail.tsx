@@ -4,9 +4,10 @@ import { motion, useScroll, useSpring } from "framer-motion";
 
 const SECTIONS = [
   { id: "hero", label: "01" },
-  { id: "stack", label: "02" },
-  { id: "about", label: "03" },
-  { id: "connect", label: "04" },
+  { id: "work", label: "02" },
+  { id: "stack", label: "03" },
+  { id: "about", label: "04" },
+  { id: "connect", label: "05" },
 ];
 
 /**
@@ -44,8 +45,8 @@ export default function ScrollRail() {
         {SECTIONS.map((s) => (
           <li key={s.id}>
             <a
-              href={`#${s.id}`}
-              className="font-mono text-[10px] tracking-widest2 text-muted transition-colors hover:text-ink focus-visible:text-ink"
+              href={`/#${s.id}`}
+              className="flex min-h-11 min-w-11 items-center justify-center font-mono text-[10px] tracking-widest2 text-muted transition-colors hover:text-ink focus-visible:text-ink"
             >
               {s.label}
             </a>

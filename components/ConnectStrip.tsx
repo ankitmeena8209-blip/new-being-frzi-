@@ -62,8 +62,8 @@ export default function ConnectStrip({ links }: { links: SocialLink[] }) {
   }
 
   return (
-    <section id="connect" className="relative bg-ink px-4 py-20 text-paper sm:px-8 sm:py-28">
-      <div className="mx-auto max-w-3xl">
+    <section id="connect" className="relative scroll-mt-24 bg-ink px-4 py-20 text-paper sm:px-8 sm:py-28">
+      <div className="mx-auto max-w-6xl">
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -88,8 +88,7 @@ export default function ConnectStrip({ links }: { links: SocialLink[] }) {
           transition={{ delay: 0.1 }}
           className="mt-3 text-sm text-paper/60 sm:text-base"
         >
-          Probably online. Probably building something. Or just doing bakchodi
-          somewhere on the internet.
+Send a message, or connect directly below.
         </motion.p>
 
         {/* message form */}
@@ -103,24 +102,27 @@ export default function ConnectStrip({ links }: { links: SocialLink[] }) {
         >
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <input
+              aria-label="Your name"
               name="name"
               required
               placeholder="Your name"
-              className="w-full rounded-xl border border-paper/20 bg-transparent px-4 py-3 text-sm placeholder:text-paper/40 focus-visible:outline-paper"
+              className="w-full rounded-xl border border-paper/20 bg-transparent min-h-12 px-4 py-3 text-sm placeholder:text-paper/40 focus-visible:outline-paper"
             />
             <input
+              aria-label="Your email, optional"
               name="email"
               type="email"
               placeholder="Your email (optional)"
-              className="w-full rounded-xl border border-paper/20 bg-transparent px-4 py-3 text-sm placeholder:text-paper/40 focus-visible:outline-paper"
+              className="w-full rounded-xl border border-paper/20 bg-transparent min-h-12 px-4 py-3 text-sm placeholder:text-paper/40 focus-visible:outline-paper"
             />
           </div>
           <textarea
+            aria-label="Your message"
             name="message"
             required
             rows={4}
             placeholder="Your message"
-            className="w-full rounded-xl border border-paper/20 bg-transparent px-4 py-3 text-sm placeholder:text-paper/40 focus-visible:outline-paper"
+            className="w-full rounded-xl border border-paper/20 bg-transparent min-h-12 px-4 py-3 text-sm placeholder:text-paper/40 focus-visible:outline-paper"
           />
 
           <motion.button
@@ -128,7 +130,7 @@ export default function ConnectStrip({ links }: { links: SocialLink[] }) {
             disabled={status === "loading"}
             whileHover={{ scale: status === "loading" ? 1 : 1.02 }}
             whileTap={{ scale: 0.97 }}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-paper px-5 py-3.5 font-mono text-xs uppercase tracking-widest2 text-ink transition-opacity disabled:opacity-60 sm:w-auto"
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-paper px-6 py-3.5 font-mono text-xs uppercase tracking-widest2 text-ink transition-opacity disabled:opacity-60 sm:w-auto"
           >
             <AnimatePresence mode="wait" initial={false}>
               {status === "loading" ? (
@@ -161,7 +163,7 @@ export default function ConnectStrip({ links }: { links: SocialLink[] }) {
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="font-mono text-xs text-signal"
+              className="font-mono text-xs text-[#d99a8f]"
               role="alert"
             >
               {errorMsg}
@@ -169,7 +171,7 @@ export default function ConnectStrip({ links }: { links: SocialLink[] }) {
           )}
         </motion.form>
 
-        {/* direct connect buttons — primary access point on mobile */}
+        {/* Direct connect buttons. */}
         <div className="mt-14">
           <p className="font-mono text-[10px] uppercase tracking-widest2 text-paper/50">
             Or connect directly
@@ -189,7 +191,7 @@ export default function ConnectStrip({ links }: { links: SocialLink[] }) {
                   transition={{ delay: i * 0.06, duration: 0.4 }}
                   whileHover={{ y: -3, borderColor: "rgba(245,245,243,0.6)" }}
                   whileTap={{ scale: 0.96 }}
-                  className="flex flex-col items-center gap-2 rounded-xl border border-paper/15 px-3 py-4 text-center"
+                  className="flex min-h-20 flex-col items-center justify-center gap-2 rounded-2xl border border-paper/15 px-3 py-4 text-center"
                 >
                   <Icon size={18} />
                   <span className="font-mono text-[10px] tracking-widest2">{link.label}</span>

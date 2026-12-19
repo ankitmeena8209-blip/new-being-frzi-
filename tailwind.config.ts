@@ -5,13 +5,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: "#F5F5F3", // hero background white, matches uploaded photo
+        paper: "#F5F5F2", // hero background white, matches uploaded photo
         paperDim: "#ECECE9",
-        ink: "#0A0A0A", // near-black, poster cards / headline fill
+        ink: "#141412", // near-black, poster cards / headline fill
         inkSoft: "#4A4A47",
         muted: "#6E6E6B",
         hairline: "#D9D9D6",
-        signal: "#E4342F", // red accent lifted from the rim-light portrait
+        signal: "#B3402F", // muted brick accent, used sparingly
       },
       fontFamily: {
         display: ["var(--font-display)", "sans-serif"],

@@ -24,19 +24,19 @@ const body = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "ANKIT — being_frzi",
+  title: "ANKIT · being_frzi",
   description:
-    "Ankit, aka being_frzi. Frontend architect building internet-native experiences with elite code and zero chill.",
+    "Ankit, also known as being_frzi. Small web tools and projects, live on the internet.",
   metadataBase: new URL("https://befrzi.vercel.app"),
   openGraph: {
-    title: "ANKIT — being_frzi",
+    title: "ANKIT · being_frzi",
     description: "Building things because I can't stop.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ANKIT — being_frzi",
+    title: "ANKIT · being_frzi",
     description: "Building things because I can't stop.",
   },
 };
@@ -45,7 +45,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#F5F5F3",
+  themeColor: "#F5F5F2",
 };
 
 export default function RootLayout({

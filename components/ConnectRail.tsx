@@ -56,7 +56,7 @@ export default function ConnectRail({ links }: { links: SocialLink[] }) {
           : { x: 0, rotate: 0, opacity: 1, pointerEvents: "auto" }
       }
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed left-2 top-1/2 z-40 flex -translate-y-1/2 flex-col gap-2.5 sm:left-3 sm:gap-3 md:left-6"
+      className="fixed left-3 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-3 sm:flex md:left-6"
     >
       {links.map((link, i) => {
         const Icon = ICONS[link.icon];
@@ -90,9 +90,9 @@ export default function ConnectRail({ links }: { links: SocialLink[] }) {
                     delay: i * 0.06,
                   }
             }
-            whileHover={{ scale: 1.12, rotate: 8, backgroundColor: "#0A0A0A", color: "#F5F5F3" }}
+            whileHover={{ scale: 1.12, rotate: 8, backgroundColor: "#141412", color: "#F5F5F2" }}
             whileTap={{ scale: 0.88, rotate: -10 }}
-            className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl border border-hairline bg-paper text-ink shadow-sm transition-colors"
+            className="flex h-11 w-11 items-center justify-center rounded-2xl border border-hairline bg-paper text-ink shadow-sm transition-colors"
           >
             <Icon size={18} />
           </motion.a>

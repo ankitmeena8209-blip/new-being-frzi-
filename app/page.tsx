@@ -1,5 +1,7 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import Marquee from "@/components/Marquee";
+import Work from "@/components/Work";
 import Stack from "@/components/Stack";
 import About from "@/components/About";
 import ConnectStrip from "@/components/ConnectStrip";
@@ -12,16 +14,17 @@ export default function Home() {
   const links = getSocialLinks();
 
   return (
-    <main className="relative bg-paper">
+    <main className="relative overflow-x-clip bg-paper">
       <Header />
       <ConnectRail links={links} />
       <ScrollRail />
 
       <Hero />
+      <Marquee />
+      <Work />
       <Stack />
       <About />
-      
-      {/* Dark section wrapper containing Contact & Footer so no white space appears beneath on mobile */}
+
       <div className="bg-ink">
         <ConnectStrip links={links} />
         <Footer />

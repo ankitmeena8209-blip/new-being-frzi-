@@ -1,47 +1,43 @@
 "use client";
 
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
-import { useRef } from "react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 
-export default function GhostMarquee() {
-  const ref = useRef<HTMLDivElement>(null);
+const ROWS = [
+  "BEING FRZI",
+  "BEING FRZI",
+  "BEING FRZI",
+  "BEING FRZI",
+  "BEING FRZI",
+  "BEING FRZI",
+];
+
+function GhostRow({ index }: { index: number }) {
   const { scrollY } = useScroll();
-
-  // Raw scroll transforms
-  const rawX1 = useTransform(scrollY, [0, 1000], [0, -160]);
-  const rawX2 = useTransform(scrollY, [0, 1000], [0, 160]);
-  const rawX3 = useTransform(scrollY, [0, 1000], [0, -120]);
-
-  // Spring physics interpolation for 60fps buttery-smooth motion
-  const springConfig = { stiffness: 70, damping: 26, mass: 0.2 };
-  const smoothX1 = useSpring(rawX1, springConfig);
-  const smoothX2 = useSpring(rawX2, springConfig);
-  const smoothX3 = useSpring(rawX3, springConfig);
-
-  const rowTransforms = [smoothX1, smoothX2, smoothX3];
-  const rows = ["BEING FRZI", "BEING FRZI", "BEING FRZI"];
+  const direction = index % 2 === 0 ? -1 : 1;
+  const rawX = useTransform(scrollY, [0, 900], [0, direction * 26]);
+  const x = useSpring(rawX, { stiffness: 70, damping: 26, mass: 0.2 });
 
   return (
-    <div
-      ref={ref}
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1 overflow-hidden select-none"
+    <motion.span
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, delay: index * 0.07, ease: [0.16, 1, 0.3, 1] }}
+      style={{ x, opacity: 0.92 - index * 0.09, willChange: "transform" }}
+      className="text-outline block w-full whitespace-nowrap text-center font-display text-[12.4vw] leading-[0.92] tracking-tight min-[480px]:text-[12vw] sm:text-[10.5vw] lg:text-[8.2vw]"
     >
-      {rows.map((row, i) => (
-        <motion.span
-          key={i}
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.15 * i, ease: [0.16, 1, 0.3, 1] }}
-          style={{
-            x: rowTransforms[i],
-            opacity: 1 - i * 0.18,
-            willChange: "transform",
-          }}
-          className="text-outline font-display text-[16vw] leading-[0.85] tracking-tight whitespace-nowrap sm:text-[11vw]"
-        >
-          {row}
-        </motion.span>
+      BEING FRZI
+    </motion.span>
+  );
+}
+
+export default function GhostMarquee() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-0 flex select-none flex-col items-center justify-between overflow-hidden px-1 py-16 sm:py-20"
+    >
+      {ROWS.map((row, i) => (
+        <GhostRow key={`${row}-${i}`} index={i} />
       ))}
     </div>
   );

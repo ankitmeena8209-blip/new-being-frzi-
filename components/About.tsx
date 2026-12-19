@@ -40,11 +40,9 @@ const ABILITIES = [
 ];
 
 const TRAITS = ["OVERTHINKER", "BUILDER", "BAKCHOD", "SHIPPING"];
-const SARCASM_LEVELS = ["Low", "Medium", "High"] as const;
 
 export default function About() {
   const [activeYear, setActiveYear] = useState("2026");
-  const [sarcasm, setSarcasm] = useState(2);
 
   return (
     <section id="about" className="relative scroll-mt-24 px-4 py-20 sm:px-8 sm:py-28">
@@ -58,8 +56,7 @@ export default function About() {
           Just someone who builds random stuff.
         </h2>
         <p className="mt-5 max-w-xl text-sm leading-relaxed text-inkSoft sm:text-base">
-          I&apos;m Ankit... professional overthinker, part-time developer, full-time
-          bakchod. Kabhi code likhta hoon, kabhi code mujhe likh deta hai.
+          I build small web tools and ship them live.
         </p>
 
         <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-[0.9fr_1.1fr]">
@@ -205,53 +202,6 @@ export default function About() {
           })}
         </div>
 
-        <div className="mt-4 rounded-[28px] border border-hairline bg-white/55 p-5 shadow-sm sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="font-mono text-[9px] uppercase tracking-widest2 text-muted">
-                Sarcasm meter
-              </p>
-              <p className="mt-1 font-display text-lg">{SARCASM_LEVELS[sarcasm]}</p>
-            </div>
-            <div className="flex gap-2" role="group" aria-label="Sarcasm level">
-              {SARCASM_LEVELS.map((level, i) => (
-                <button
-                  key={level}
-                  type="button"
-                  onClick={() => setSarcasm(i)}
-                  aria-pressed={sarcasm === i}
-                  className={`min-h-11 rounded-full border px-4 font-mono text-[10px] uppercase tracking-widest2 transition-colors ${
-                    sarcasm === i
-                      ? "border-ink bg-ink text-paper"
-                      : "border-hairline bg-paper text-inkSoft hover:border-ink/40"
-                  }`}
-                >
-                  {level}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="mt-5 h-2 overflow-hidden rounded-full bg-ink/10" aria-hidden="true">
-            <motion.div
-              animate={{ width: `${((sarcasm + 1) / 3) * 100}%` }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="h-full rounded-full bg-ink/75"
-            />
-          </div>
-          <label className="mt-4 block">
-            <span className="sr-only">Adjust sarcasm level</span>
-            <input
-              type="range"
-              min={0}
-              max={2}
-              step={1}
-              value={sarcasm}
-              onChange={(event) => setSarcasm(Number(event.target.value))}
-              aria-label="Adjust sarcasm level"
-              className="h-11 w-full accent-[#141412]"
-            />
-          </label>
-        </div>
       </div>
     </section>
   );

@@ -1,7 +1,21 @@
 export default function Footer() {
   return (
     <footer className="bg-ink px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-6 text-paper sm:px-8">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 border-t border-paper/10 pt-6 sm:flex-row">
+      <div className="mx-auto max-w-6xl border-t border-paper/10 pt-8">
+        <p aria-hidden="true" className="text-center font-display text-[13vw] leading-none text-paper/10 sm:text-7xl">
+          being_frzi
+        </p>
+        <div className="mx-auto mt-6 max-w-md text-center">
+          <p className="font-mono text-[10px] uppercase tracking-widest2 text-paper/45">
+            Alwar, Rajasthan
+          </p>
+          <p className="mt-2.5 text-sm leading-relaxed text-paper/65">
+            Tech guy from Alwar, Rajasthan. I tinker with small web tools and
+            ship them when they actually work.
+          </p>
+        </div>
+      </div>
+      <div className="mx-auto mt-6 flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
         <span
           aria-hidden="true"
           className="font-mono text-[10px] tracking-[0.5em] text-paper/40"

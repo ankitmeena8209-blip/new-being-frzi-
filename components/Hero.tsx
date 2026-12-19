@@ -69,7 +69,10 @@ export default function Hero() {
               scale: { duration: 0.85, ease: [0.16, 1, 0.3, 1] },
             }}
             className="font-display text-[21vw] leading-none tracking-tight text-ink min-[480px]:text-[19vw] sm:text-[150px] lg:text-[178px]"
-            style={{ textShadow: "0 18px 34px rgba(10,10,10,0.14)" }}
+            style={{
+              textShadow:
+                "5px 5px 0 rgba(179,64,47,0.5), 11px 11px 0 rgba(20,20,18,0.13)",
+            }}
           >
             ANKIT
           </motion.h1>
@@ -95,7 +98,7 @@ export default function Hero() {
           initial={{ opacity: 0, x: -14, rotate: -2 }}
           animate={{ opacity: 1, x: 0, rotate: -1.5 }}
           transition={{ delay: 0.45, duration: 0.5 }}
-          className="absolute left-0 top-[38%] z-20 max-w-[190px] rounded-2xl border border-hairline bg-white/85 px-3.5 py-3 shadow-[0_18px_36px_-24px_rgba(10,10,10,0.45)] backdrop-blur-sm sm:-left-8"
+          className="floaty absolute left-0 top-[38%] z-20 max-w-[190px] rounded-2xl border border-hairline bg-white/85 px-3.5 py-3 shadow-[0_18px_36px_-24px_rgba(10,10,10,0.45)] backdrop-blur-sm sm:-left-8"
         >
           <span className="font-mono text-[10px] leading-relaxed text-inkSoft sm:text-xs">
             Shh... building in silence.
@@ -108,7 +111,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 12, rotate: 2 }}
           animate={{ opacity: 1, y: 0, rotate: 1.5 }}
           transition={{ delay: 0.6, duration: 0.5 }}
-          className="absolute right-0 top-[22%] z-20 hidden rounded-2xl border border-hairline bg-paper/90 px-3.5 py-2.5 shadow-sm backdrop-blur-sm min-[420px]:block sm:-right-6"
+          className="floaty-slow absolute right-0 top-[22%] z-20 hidden rounded-2xl border border-hairline bg-paper/90 px-3.5 py-2.5 shadow-sm backdrop-blur-sm min-[420px]:block sm:-right-6"
           aria-hidden="true"
         >
           <p className="font-mono text-[9px] uppercase tracking-widest2 text-muted">Now building</p>
@@ -153,28 +156,21 @@ export default function Hero() {
         transition={{ duration: 0.55 }}
         className="relative z-10 mx-auto mt-12 w-full max-w-2xl text-center"
       >
-        <p className="font-mono text-[10px] uppercase tracking-widest2 text-muted">
-          Ankit Meena &middot; being_frzi
-        </p>
-        <h2 className="mt-2 font-display text-2xl leading-tight sm:text-4xl">
-          Small tools. Real links.
-          <span className="scribble relative ml-2 inline-block">Shipped.</span>
-        </h2>
+        <p className="font-hand text-3xl text-inkSoft">that is me, being_frzi</p>
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href="#work"
-            className="group flex min-h-12 items-center gap-2.5 rounded-full bg-ink px-6 font-mono text-xs uppercase tracking-widest2 text-paper shadow-[0_18px_34px_-18px_rgba(10,10,10,0.6)] transition-transform hover:-translate-y-0.5"
-          >
+          <a href="#work" className="btn-ink">
             Explore Work
-            <ArrowRight size={15} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+            <span className="btn-arrow" aria-hidden="true">
+              <ArrowRight size={15} />
+            </span>
           </a>
-          <a
-            href="#connect"
-            className="flex min-h-12 items-center gap-2.5 rounded-full border border-ink/25 bg-paper/85 px-6 font-mono text-xs uppercase tracking-widest2 text-ink backdrop-blur-sm transition-transform hover:-translate-y-0.5 hover:bg-white"
-          >
+          <a href="#connect" className="btn-glass">
             <MessageCircle size={15} aria-hidden="true" />
             Message Me
+            <span className="btn-arrow" aria-hidden="true">
+              <ArrowRight size={15} />
+            </span>
           </a>
         </div>
 

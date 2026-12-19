@@ -70,7 +70,7 @@ export default function ConnectStrip({ links }: { links: SocialLink[] }) {
           viewport={{ once: true }}
           className="font-mono text-[10px] uppercase tracking-widest2 text-paper/50"
         >
-          004 &middot; Connect
+          005 &middot; Connect
         </motion.p>
         <motion.h2
           initial={{ opacity: 0, y: 16 }}

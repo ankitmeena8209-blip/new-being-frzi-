@@ -4,6 +4,7 @@ import Marquee from "@/components/Marquee";
 import Work from "@/components/Work";
 import Stack from "@/components/Stack";
 import About from "@/components/About";
+import Play from "@/components/Play";
 import ConnectStrip from "@/components/ConnectStrip";
 import ConnectRail from "@/components/ConnectRail";
 import ScrollRail from "@/components/ScrollRail";
@@ -24,6 +25,7 @@ export default function Home() {
       <Work />
       <Stack />
       <About />
+      <Play />
 
       <div className="bg-ink">
         <ConnectStrip links={links} />

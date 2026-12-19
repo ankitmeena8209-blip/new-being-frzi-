@@ -1,12 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MessageCircle } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const LINKS = [
   { label: "Work", href: "/#work" },
-  { label: "Stack", href: "/#stack", hideOnMobile: true },
-  { label: "About", href: "/#about", hideOnMobile: true },
+  { label: "Stack", href: "/#stack" },
+  { label: "About", href: "/#about" },
+  { label: "Play", href: "/#play" },
 ];
 
 export default function Header() {
@@ -17,36 +18,32 @@ export default function Header() {
       transition={{ duration: 0.5 }}
       className="fixed inset-x-0 top-0 z-50 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-8"
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2">
+      <div className="mx-auto flex w-fit max-w-full items-center gap-0.5 rounded-full border border-hairline bg-white/55 p-1.5 shadow-[0_18px_40px_-24px_rgba(10,10,10,0.45)] backdrop-blur-xl sm:gap-1">
         <a
           href="/"
-          aria-label="Being Frzi home"
-          className="flex min-h-11 items-center rounded-full border border-hairline bg-paper/85 px-3.5 font-mono text-[11px] tracking-widest2 shadow-sm backdrop-blur-md sm:text-xs"
+          aria-label="being_frzi home"
+          className="flex min-h-11 items-center rounded-full px-2.5 font-mono text-[11px] font-bold tracking-wide text-ink sm:px-4 sm:text-sm"
         >
-          BEING FRZI
+          being_frzi
         </a>
-
-        <nav
-          aria-label="Main navigation"
-          className="flex items-center gap-1 rounded-full border border-hairline bg-paper/80 p-1 shadow-sm backdrop-blur-md"
-        >
+        <nav aria-label="Main navigation" className="flex items-center gap-0.5 sm:gap-1">
           {LINKS.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className={`min-h-11 items-center rounded-full px-3.5 font-mono text-[11px] uppercase tracking-widest2 text-inkSoft transition-colors hover:bg-ink hover:text-paper sm:px-4 sm:text-xs ${
-                link.hideOnMobile ? "hidden sm:flex" : "flex"
-              }`}
+              className="flex min-h-11 items-center rounded-full px-2 font-mono text-[10px] uppercase tracking-widest2 text-inkSoft transition-colors hover:bg-ink hover:text-paper sm:px-3.5 sm:text-xs"
             >
               {link.label}
             </a>
           ))}
           <a
             href="/#connect"
-            className="flex min-h-11 items-center gap-1.5 rounded-full bg-ink px-3.5 font-mono text-[11px] uppercase tracking-widest2 text-paper transition-transform hover:-translate-y-0.5 sm:px-4 sm:text-xs"
+            className="flex min-h-11 items-center gap-1.5 rounded-full bg-ink py-1 pl-3 pr-1 font-mono text-[10px] uppercase tracking-widest2 text-paper transition-transform hover:-translate-y-0.5 sm:pl-4 sm:text-xs"
           >
-            <MessageCircle size={14} aria-hidden="true" />
-            Message
+            Message me
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-paper text-ink" aria-hidden="true">
+              <ArrowUpRight size={14} />
+            </span>
           </a>
         </nav>
       </div>

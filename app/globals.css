@@ -15,7 +15,7 @@ html {
 }
 
 body {
-  background-color: #f5f5f2;
+  background-color: #f5f5f3;
   color: #141412;
   overscroll-behavior-y: none;
   overflow-x: clip;
@@ -23,7 +23,7 @@ body {
 
 ::selection {
   background: #141412;
-  color: #f5f5f2;
+  color: #f5f5f3;
 }
 
 :focus-visible {
@@ -38,7 +38,7 @@ body {
 }
 
 .paper-grid {
-  background-color: #f5f5f2;
+  background-color: #f5f5f3;
   background-image:
     radial-gradient(circle at 1px 1px, rgba(20, 20, 18, 0.055) 1px, transparent 0),
     linear-gradient(rgba(20, 20, 18, 0.028) 1px, transparent 1px),
@@ -103,6 +103,45 @@ body {
     opacity: 0;
   }
 }
+
+.btn-ink,
+.btn-glass {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.65rem;
+  border-radius: 999px;
+  padding: 0.35rem 0.4rem 0.35rem 1.4rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+.btn-ink { background: #141412; color: #f5f5f3; box-shadow: 0 18px 34px -18px rgba(10,10,10,0.6); }
+.btn-glass { background: rgba(255,255,255,0.65); color: #141412; border: 1px solid rgba(20,20,18,0.22); backdrop-filter: blur(8px); }
+.btn-ink:hover, .btn-glass:hover { transform: translateY(-2px); }
+.btn-arrow {
+  display: grid; place-items: center;
+  width: 2.15rem; height: 2.15rem; border-radius: 999px; flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+.btn-ink .btn-arrow { background: #f5f5f3; color: #141412; }
+.btn-glass .btn-arrow { background: #141412; color: #f5f5f3; }
+.btn-ink:hover .btn-arrow, .btn-glass:hover .btn-arrow { transform: translateX(2px); }
+
+.ghost-track { animation: ghost-scroll 46s linear infinite; will-change: transform; }
+.ghost-track-rev { animation: ghost-scroll-rev 54s linear infinite; will-change: transform; }
+@keyframes ghost-scroll { to { transform: translateX(-50%); } }
+@keyframes ghost-scroll-rev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+.floaty { animation: floaty 5s ease-in-out infinite; }
+.floaty-slow { animation: floaty 7s ease-in-out infinite; }
+@keyframes floaty { 0%,100% { transform: translateY(0) rotate(var(--tilt,0deg)); } 50% { transform: translateY(-8px) rotate(var(--tilt,0deg)); } }
+.bob { animation: bob 4.5s ease-in-out infinite; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.spin-slow { animation: spin-slow 26s linear infinite; }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
 
 @media (prefers-reduced-motion: reduce) {
   *,

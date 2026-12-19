@@ -1,25 +1,23 @@
 "use client";
 
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
-
-const ROWS = ["BEING FRZI", "BEING FRZI"];
-
-function GhostRow({ index }: { index: number }) {
-  const { scrollY } = useScroll();
-  const direction = index % 2 === 0 ? -1 : 1;
-  const rawX = useTransform(scrollY, [0, 900], [0, direction * 26]);
-  const x = useSpring(rawX, { stiffness: 70, damping: 26, mass: 0.2 });
-
+function GhostRow({ reverse }: { reverse?: boolean }) {
+  const phrase = "BEING FRZI · ";
+  const half = phrase.repeat(3);
   return (
-    <motion.span
-      initial={{ opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, delay: index * 0.12, ease: [0.16, 1, 0.3, 1] }}
-      style={{ x, opacity: index === 0 ? 0.92 : 0.68, willChange: "transform" }}
-      className="text-outline block w-full whitespace-nowrap text-center font-display text-[13vw] leading-[0.92] tracking-tight min-[480px]:text-[12.4vw] sm:text-[11vw] lg:text-[9vw]"
-    >
-      BEING FRZI
-    </motion.span>
+    <div className="w-full overflow-hidden" aria-hidden="true">
+      <div
+        className={`flex w-max whitespace-nowrap ${reverse ? "ghost-track-rev" : "ghost-track"}`}
+      >
+        {[half, half].map((text, i) => (
+          <span
+            key={i}
+            className="text-outline block font-display text-[19vw] leading-[0.95] tracking-tight sm:text-[15vw] lg:text-[11.5vw]"
+          >
+            {text}
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -27,11 +25,10 @@ export default function GhostMarquee() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 flex select-none flex-col items-center justify-center gap-1 overflow-hidden px-1"
+      className="pointer-events-none absolute inset-0 z-0 flex select-none flex-col items-center justify-center overflow-hidden"
     >
-      {ROWS.map((row, i) => (
-        <GhostRow key={`${row}-${i}`} index={i} />
-      ))}
+      <GhostRow />
+      <GhostRow reverse />
     </div>
   );
 }

@@ -114,10 +114,12 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`${project.buttonLabel}, opens in a new tab`}
-        className="group mt-6 flex min-h-12 items-center justify-between rounded-full bg-ink px-5 font-mono text-xs uppercase tracking-widest2 text-paper transition-transform hover:-translate-y-0.5"
+        className="btn-ink mt-6 w-full justify-between"
       >
-        {project.buttonLabel}
-        <ArrowUpRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        <span className="pl-1">{project.buttonLabel}</span>
+        <span className="btn-arrow" aria-hidden="true">
+          <ArrowUpRight size={16} />
+        </span>
       </a>
     </motion.article>
   );

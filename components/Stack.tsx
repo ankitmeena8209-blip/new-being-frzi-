@@ -167,10 +167,12 @@ export default function Stack() {
         <div className="mt-10 flex justify-center">
           <a
             href="/work"
-            className="group flex min-h-12 items-center gap-3 rounded-full bg-ink px-6 font-mono text-xs uppercase tracking-widest2 text-paper shadow-md transition-transform hover:-translate-y-0.5"
+            className="btn-ink"
           >
             Explore Work
-            <ArrowRight size={15} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+            <span className="btn-arrow" aria-hidden="true">
+              <ArrowRight size={15} />
+            </span>
           </a>
         </div>
       </div>

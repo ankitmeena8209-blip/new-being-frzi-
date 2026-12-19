@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo_Black, Space_Grotesk, Inter } from "next/font/google";
+import { Archivo_Black, Space_Grotesk, Inter, Caveat } from "next/font/google";
 import "./globals.css";
 
 const display = Archivo_Black({
@@ -13,6 +13,13 @@ const mono = Space_Grotesk({
   subsets: ["latin"],
   weight: ["400", "500", "700"],
   variable: "--font-mono",
+  display: "swap",
+});
+
+const hand = Caveat({
+  subsets: ["latin"],
+  weight: ["500", "700"],
+  variable: "--font-hand",
   display: "swap",
 });
 
@@ -45,7 +52,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#F5F5F2",
+  themeColor: "#F5F5F3",
 };
 
 export default function RootLayout({
@@ -54,7 +61,7 @@ export default function RootLayout({
   children: import("react").ReactNode;
 }) {
   return (
-    <html lang="en" className={`${display.variable} ${mono.variable} ${body.variable}`}>
+    <html lang="en" className={`${display.variable} ${mono.variable} ${body.variable} ${hand.variable}`}>
       <body className="font-body bg-paper text-ink antialiased">{children}</body>
     </html>
   );

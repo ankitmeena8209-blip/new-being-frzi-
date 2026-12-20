@@ -4,10 +4,12 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
 const LINKS = [
-  { label: "Work", href: "/#work" },
-  { label: "Stack", href: "/#stack" },
-  { label: "About", href: "/#about" },
-  { label: "Play", href: "/#play" },
+  { label: "Work", href: "/#work", className: "flex" },
+  // Preview hid Stack on small phones and Play below tablet width so the
+  // single pill nav fits; without this the pill overflows a 390px screen.
+  { label: "Stack", href: "/#stack", className: "hidden min-[431px]:flex" },
+  { label: "About", href: "/#about", className: "flex" },
+  { label: "Play", href: "/#play", className: "hidden min-[721px]:flex" },
 ];
 
 export default function Header() {
@@ -31,7 +33,7 @@ export default function Header() {
             <a
               key={link.label}
               href={link.href}
-              className="flex min-h-11 items-center rounded-full px-2 font-mono text-[10px] uppercase tracking-widest2 text-inkSoft transition-colors hover:bg-ink hover:text-paper sm:px-3.5 sm:text-xs"
+              className={`${link.className} min-h-11 items-center rounded-full px-2 font-mono text-[10px] uppercase tracking-widest2 text-inkSoft transition-colors hover:bg-ink hover:text-paper sm:px-3.5 sm:text-xs`}
             >
               {link.label}
             </a>
